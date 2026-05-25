@@ -1,22 +1,64 @@
-// ข้อมูลการ์ดแสดงผลบนหน้าแรก
+// =========================================================================
+// [ ส่วนที่ 1: รายชื่ออาชีพทั้งหมดบนหน้าแรก (ปรับปรุงแยก Bard และ Dancer เป็นอิสระ) ]
+// =========================================================================
 const JOBS_LIST = [
-    { id: "swordsman", name: "Swordsman Line", sub: "Swordman → Knight / Lord Knight", img: "images/covers/swordsman.png" },
-    { id: "mage", name: "Mage Line", sub: "Mage → Wizard / High Wizard", img: "images/covers/mage.png" },
-    { id: "archer", name: "Archer Line", sub: "Archer → Hunter / Sniper", img: "images/covers/archer.png" },
-    { id: "acolyte", name: "Acolyte Line", sub: "Acolyte → Priest / High Priest", img: "images/covers/acolyte.png" },
-    { id: "merchant", name: "Merchant Line", sub: "Merchant → Blacksmith / Whitesmith", img: "images/covers/merchant.png" },
-    { id: "thief", name: "Thief Line", sub: "Thief → Assassin / Assassin Cross", img: "images/covers/thief.png" }
+    // Swordsman Group
+    { id: "knight", name: "Knight", sub: "Swordsman → Knight / Lord Knight", img: "images/covers/knight.png" },
+    { id: "crusader", name: "Crusader", sub: "Swordsman → Crusader / Paladin", img: "images/covers/crusader.png" },
+    
+    // Mage Group
+    { id: "wizard", name: "Wizard", sub: "Mage → Wizard / High Wizard", img: "images/covers/wizard.png" },
+    { id: "sage", name: "Sage", sub: "Mage → Sage / Scholar", img: "images/covers/sage.png" },
+    
+    // Archer Group
+    { id: "hunter", name: "Hunter", sub: "Archer → Hunter / Sniper", img: "images/covers/hunter.png" },
+    { id: "bard", name: "Bard", sub: "Archer → Bard / Clown", img: "images/covers/bard.png" },
+    { id: "dancer", name: "Dancer", sub: "Archer → Dancer / Gypsy", img: "images/covers/dancer.png" },
+    
+    // Acolyte Group
+    { id: "priest", name: "Priest", sub: "Acolyte → Priest / High Priest", img: "images/covers/priest.png" },
+    { id: "monk", name: "Monk", sub: "Acolyte → Monk / Champion", img: "images/covers/monk.png" },
+    
+    // Merchant Group
+    { id: "blacksmith", name: "Blacksmith", sub: "Merchant → Blacksmith / Whitesmith", img: "images/covers/blacksmith.png" },
+    { id: "alchemist", name: "Alchemist", sub: "Merchant → Alchemist / Biochemist", img: "images/covers/alchemist.png" },
+    
+    // Thief Group
+    { id: "assassin", name: "Assassin", sub: "Thief → Assassin / Assassin Cross", img: "images/covers/assassin.png" },
+    { id: "rogue", name: "Rogue", sub: "Thief → Rogue / Stalker", img: "images/covers/rogue.png" },
+    
+    // Expanded Group
+    { id: "super_novice", name: "Super Novice", sub: "Novice → Super Novice", img: "images/covers/super_novice.png" },
+    { id: "ninja_kagerou", name: "Ninja Kagerou", sub: "Ninja → Kagerou", img: "images/covers/ninja_kagerou.png" },
+    { id: "ninja_oboro", name: "Ninja Oboro", sub: "Ninja → Oboro", img: "images/covers/ninja_oborou.png" },
 ];
 
+// =========================================================================
+// [ ส่วนที่ 2: คลังข้อมูลความปลอดภัย (Safety Database Object Pre-setup) ]
+// =========================================================================
 const SKILLS_DATABASE = {
-    swordsman: typeof swordsman_data !== 'undefined' ? swordsman_data : { title_c1: "SWORDSMAN", title_c2: "KNIGHT", title_c3: "LORD KNIGHT", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
-    mage: typeof mage_data !== 'undefined' ? mage_data : { title_c1: "MAGE", title_c2: "WIZARD", title_c3: "HIGH WIZARD", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
-    archer: typeof archer_data !== 'undefined' ? archer_data : { title_c1: "ARCHER", title_c2: "HUNTER", title_c3: "SNIPER", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
-    acolyte: typeof acolyte_data !== 'undefined' ? acolyte_data : { title_c1: "ACOLYTE", title_c2: "PRIEST", title_c3: "HIGH PRIEST", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
-    merchant: typeof merchant_data !== 'undefined' ? merchant_data : { title_c1: "MERCHANT", title_c2: "BLACKSMITH", title_c3: "WHITESMITH", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
-    thief: typeof thief_data !== 'undefined' ? thief_data : { title_c1: "THIEF", title_c2: "ASSASSIN", title_c3: "ASSASSIN CROSS", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] }
+    knight: typeof knight_data !== 'undefined' ? knight_data : { title_c1: "SWORDSMAN", title_c2: "KNIGHT", title_c3: "LORD KNIGHT", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    crusader: typeof crusader_data !== 'undefined' ? crusader_data : { title_c1: "SWORDSMAN", title_c2: "CRUSADER", title_c3: "PALADIN", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    wizard: typeof wizard_data !== 'undefined' ? wizard_data : { title_c1: "MAGE", title_c2: "WIZARD", title_c3: "HIGH WIZARD", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    sage: typeof sage_data !== 'undefined' ? sage_data : { title_c1: "MAGE", title_c2: "SAGE", title_c3: "SCHOLAR", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    hunter: typeof hunter_data !== 'undefined' ? hunter_data : { title_c1: "ARCHER", title_c2: "HUNTER", title_c3: "SNIPER", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    bard: typeof bard_data !== 'undefined' ? bard_data : { title_c1: "ARCHER", title_c2: "BARD", title_c3: "CLOWN", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    dancer: typeof dancer_data !== 'undefined' ? dancer_data : { title_c1: "ARCHER", title_c2: "DANCER", title_c3: "GYPSY", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    priest: typeof priest_data !== 'undefined' ? priest_data : { title_c1: "ACOLYTE", title_c2: "PRIEST", title_c3: "HIGH PRIEST", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    monk: typeof monk_data !== 'undefined' ? monk_data : { title_c1: "ACOLYTE", title_c2: "MONK", title_c3: "CHAMPION", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    blacksmith: typeof blacksmith_data !== 'undefined' ? blacksmith_data : { title_c1: "MERCHANT", title_c2: "BLACKSMITH", title_c3: "WHITESMITH", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    alchemist: typeof alchemist_data !== 'undefined' ? alchemist_data : { title_c1: "MERCHANT", title_c2: "ALCHEMIST", title_c3: "BIOCHEMIST", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    assassin: typeof assassin_data !== 'undefined' ? assassin_data : { title_c1: "THIEF", title_c2: "ASSASSIN", title_c3: "ASSASSIN CROSS", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    rogue: typeof rogue_data !== 'undefined' ? rogue_data : { title_c1: "THIEF", title_c2: "ROGUE", title_c3: "STALKER", max_c1_points: 49, max_c23_points: 69, class1: [], class2: [], class3: [] },
+    super_novice: typeof super_novice_data !== 'undefined' ? super_novice_data : { title_c1: "NOVICE", title_c2: "SUPER NOVICE", title_c3: "EX SUPER NOVICE", max_c1_points: 98, max_c23_points: 59, class1: [], class2: [], class3: [] },
+    ninja_kagerou: typeof ninja_kagerou_data !== 'undefined' ? ninja_kagerou_data : { title_c1: "NINJA KAGEROU", title_c2: "KAGEROU", title_c3: "-", max_c1_points: 69, max_c23_points: 49, class1: [], class2: [], class3: [] },
+    ninja_oboro: typeof ninja_oboro_data !== 'undefined' ? ninja_oboro_data : { title_c1: "NINJA OBORO", title_c2: "OBORO", title_c3: "-", max_c1_points: 69, max_c23_points: 49, class1: [], class2: [], class3: [] },
+
 };
 
+// =========================================================================
+// [ ส่วนที่ 3: ระบบควบคุมลอจิกและฟังก์ชันการทำงานหลัก ]
+// =========================================================================
 let currentJobId = "";
 let skillLevels = {};
 let openDescriptions = {};
@@ -24,8 +66,6 @@ let openDescriptions = {};
 // โหลดข้อมูลเริ่มต้นและตั้งค่า Default เป็น Dark Mode
 window.onload = function() {
     const savedTheme = localStorage.getItem('theme');
-    
-    // ปรับให้ Default เป็นโหมดมืด (ถ้ายังไม่เคยบันทึกค่า หรือ บันทึกไว้ว่าเป็น dark ให้เปิดดาร์กโหมด)
     if (savedTheme === 'dark' || savedTheme === null) {
         document.body.classList.add('dark');
         updateThemeIcons(true);
@@ -35,17 +75,19 @@ window.onload = function() {
     }
 
     const grid = document.getElementById('jobs-grid');
-    grid.innerHTML = JOBS_LIST.map(job => `
-        <div onclick="selectJob('${job.id}')" class="bg-white dark:bg-slate-800 rounded-2xl shadow-md overflow-hidden border border-gray-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer transition-all transform hover:-translate-y-1 flex flex-col justify-between p-4 h-64">
-            <div class="w-full h-36 bg-gray-50 dark:bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center">
-                <img src="${job.img}" alt="${job.name}" class="h-full object-contain" onerror="this.src='https://placehold.co/150x200?text=${job.name}'">
+    if (grid) {
+        grid.innerHTML = JOBS_LIST.map(job => `
+            <div onclick="selectJob('${job.id}')" class="bg-white dark:bg-slate-800 rounded-2xl shadow-md overflow-hidden border border-gray-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer transition-all transform hover:-translate-y-1 flex flex-col justify-between p-4 h-64">
+                <div class="w-full h-36 bg-gray-50 dark:bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center">
+                    <img src="${job.img}" alt="${job.name}" class="h-full object-contain" onerror="this.src='https://placehold.co/150x200?text=${job.name}'">
+                </div>
+                <div class="mt-2">
+                    <h2 class="text-sm font-bold text-gray-800 dark:text-white line-clamp-1">${job.name}</h2>
+                    <p class="text-[11px] text-gray-500 dark:text-slate-400 line-clamp-1">${job.sub}</p>
+                </div>
             </div>
-            <div class="mt-2">
-                <h2 class="text-lg font-bold text-gray-800 dark:text-white">${job.name}</h2>
-                <p class="text-xs text-gray-500 dark:text-slate-400">${job.sub}</p>
-            </div>
-        </div>
-    `).join('');
+        `).join('');
+    }
 };
 
 function toggleDarkMode() {
@@ -57,12 +99,14 @@ function toggleDarkMode() {
 function updateThemeIcons(isDark) {
     const sunIcon = document.getElementById('sun-icon');
     const moonIcon = document.getElementById('moon-icon');
-    if (isDark) {
-        sunIcon.classList.remove('hidden');
-        moonIcon.classList.add('hidden');
-    } else {
-        sunIcon.classList.add('hidden');
-        moonIcon.classList.remove('hidden');
+    if (sunIcon && moonIcon) {
+        if (isDark) {
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        }
     }
 }
 
@@ -79,7 +123,7 @@ function selectJob(jobId) {
     document.getElementById('simulator-page').classList.remove('hidden');
     
     document.getElementById('txt-c1-name').innerText = jobData.title_c1;
-    document.getElementById('txt-c23-name').innerText = `${jobData.title_c2} / ${jobData.title_c3}`;
+    document.getElementById('txt-c23-name').innerText = jobData.title_c3 !== "-" ? `${jobData.title_c2} / ${jobData.title_c3}` : jobData.title_c2;
     document.getElementById('head-c1').innerText = jobData.title_c1;
     document.getElementById('head-c2').innerText = jobData.title_c2;
     document.getElementById('head-c3').innerText = jobData.title_c3;
@@ -210,6 +254,7 @@ function calculateAllPoints() {
 
 function updateDisplayColor(elementId, current, max) {
     const elem = document.getElementById(elementId);
+    if (!elem) return;
     elem.innerText = `${current} / ${max}`;
     if (current > max) {
         elem.className = "text-red-600 dark:text-red-400 font-black ml-1 text-base animate-pulse";
