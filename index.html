@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RO Zero Skill Simulator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* โหมดปกติ (Light Mode): เปลี่ยนกลับเป็นสีขาวปกติ สไตล์มินิมอลเดิม */
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        /* โหมดมืด (Dark Mode): สี Slate มืดสบายตา */
+        body.dark {
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        }
+    </style>
+</head>
+<body class="dark p-4 selection:bg-blue-200 dark:selection:bg-slate-700">
+
+    <script src="config/swordsman.js"></script>
+    
+    <div id="home-page" class="max-w-6xl mx-auto mt-10 p-4">
+        <div class="text-center mb-10 bg-gray-50/80 dark:bg-slate-900/40 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-gray-200/50 dark:border-slate-700/40 transition-colors">
+            <h1 class="text-blue-700 dark:text-blue-400 text-3xl font-black uppercase tracking-wide">Ragnarok Zero Skill Simulator</h1>
+            <p class="text-sm text-gray-600 dark:text-slate-300 mt-1">โปรดเลือกสายอาชีพหลักเพื่อจำลองและคำนวณคะแนนสกิล</p>
+        </div>
+        <div id="jobs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <div id="simulator-page" class="max-w-[1400px] mx-auto hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-t-lg shadow-sm p-2 flex flex-wrap items-center justify-between gap-4 text-sm font-semibold text-gray-700 dark:text-slate-200 border-b border-gray-200 dark:border-slate-700 transition-colors">
+            <div class="flex items-center space-x-4">
+                <button onclick="goBack()" class="text-blue-500 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-bold px-3 py-1 rounded hover:bg-gray-100 dark:hover:bg-slate-700 transition cursor-pointer">HOME</button>
+                
+                <button onclick="toggleDarkMode()" class="p-1.5 rounded-lg border border-gray-200 dark:border-slate-600 hover:bg-gray-100 dark:hover:bg-slate-700 transition cursor-pointer text-gray-500 dark:text-slate-400" title="สลับโหมดหน้าจอ">
+                    <svg id="sun-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <svg id="moon-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <div class="border-l border-gray-200 dark:border-slate-700 h-5 my-auto mx-1"></div>
+
+                <div><span id="txt-c1-name">CLASS 1</span> <span id="c1-display" class="text-gray-900 dark:text-white ml-1">0 / 49</span></div>
+                <div><span id="txt-c23-name">CLASS 2-3</span> <span id="c23-display" class="text-gray-900 dark:text-white ml-1">0 / 69</span></div>
+            </div>
+            <div class="flex items-center space-x-4 font-normal text-xs text-gray-600 dark:text-slate-300">
+                <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" id="chk-selected" onchange="renderAllColumns()" class="rounded border-gray-300 dark:border-slate-600 text-blue-600"> <span>Only Show Selected</span></label>
+                <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" id="chk-english" onchange="renderAllColumns()" class="rounded border-gray-300 dark:border-slate-600 text-blue-600"> <span>Show English</span></label>
+            </div>
+        </div>
+
+        <div class="bg-gray-50 dark:bg-slate-800/80 backdrop-blur p-3 rounded-b-lg shadow-sm border-t border-gray-200 dark:border-slate-700 flex flex-wrap items-center gap-2 transition-colors">
+            <span class="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider mr-1">Skill Guide Presets:</span>
+            <div id="presets-container" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-x-4 gap-y-6 mt-4 items-start">
+            <div>
+                <h3 id="head-c1" class="text-xs font-bold text-gray-800 dark:text-slate-200 uppercase tracking-wider mb-2 px-1">CLASS 1</h3>
+                <div id="col-class1" class="space-y-1.5"></div>
+            </div>
+            <div>
+                <h3 id="head-c2" class="text-xs font-bold text-gray-800 dark:text-slate-200 uppercase tracking-wider mb-2 px-1">CLASS 2</h3>
+                <div id="col-class2" class="space-y-1.5"></div>
+            </div>
+            <div>
+                <h3 id="head-c3" class="text-xs font-bold text-gray-800 dark:text-slate-200 uppercase tracking-wider mb-2 px-1">CLASS 3</h3>
+                <div id="col-class3" class="space-y-1.5"></div>
+            </div>
+        </div>
+
+        <div class="text-center text-xs text-gray-500 dark:text-slate-400 mt-8 pb-4">
+            Created by <span class="text-blue-600 dark:text-blue-400 font-semibold">CRIATURA ACADEMY</span> · Last updated: 2026
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
